@@ -22,6 +22,7 @@ body {
 
 /* ÉCRANS */
 
+#accueil,
 #jeu,
 #resultats {
     width: 100%;
@@ -280,4 +281,123 @@ h1 {
 .erreur {
     color: #dc3545;
     padding: 15px;
+}
+
+/* ==========================================
+   PAGE D'ACCUEIL
+========================================== */
+
+.carte-accueil {
+    width: 100%;
+
+    background-color: white;
+
+    border-radius: 20px;
+
+    padding: 35px 25px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+}
+
+
+/* TITRE DE BIENVENUE */
+
+.carte-accueil h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+
+/* TEXTES D'INTRODUCTION */
+
+.carte-accueil p {
+    color: #555;
+
+    font-size: 16px;
+    line-height: 1.6;
+
+    margin-bottom: 20px;
+}
+
+
+/* FORMULAIRE */
+
+#formulaire-accueil {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+
+/* TEXTE AU-DESSUS DU PSEUDO */
+
+#formulaire-accueil label {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+
+/* CHAMP DU PSEUDO */
+
+#pseudo {
+    width: 100%;
+
+    padding: 15px;
+
+    border: 2px solid #ddd;
+    border-radius: 12px;
+
+    font-size: 16px;
+
+    text-align: center;
+
+    outline: none;
+}
+
+
+/* CHANGEMENT DE BORDURE AU CLIC */
+
+#pseudo:focus {
+    border-color: #202020;
+}
+
+
+/* BOUTON COMMENCER */
+
+#bouton-commencer {
+    width: 100%;
+
+    padding: 16px;
+
+    background-color: #202020;
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+
+/* EFFET AU SURVOL */
+
+#bouton-commencer:hover {
+    background-color: #444;
+}
+
+
+/* PSEUDO DANS LES RÉSULTATS */
+
+#pseudo-resultat {
+    color: #666;
+    font-size: 18px;
+    margin-bottom: 10px;
 }

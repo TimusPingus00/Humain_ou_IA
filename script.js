@@ -2,9 +2,14 @@
 // 1. CONTENUS DU JEU
 // ==========================================
 
+// ==========================================
+// 1. CONTENUS DU JEU
+// ==========================================
+
 const contenus = [
 
     {
+        id: "Q01",
         type: "image",
         fichier: "images/image2.jpg",
         reponse: "humain",
@@ -12,6 +17,7 @@ const contenus = [
     },
 
     {
+        id: "Q02",
         type: "image",
         fichier: "images/image1.jpg",
         reponse: "ia",
@@ -19,6 +25,7 @@ const contenus = [
     },
 
     {
+        id: "Q03",
         type: "video",
         fichier: "videos/video1.mp4",
         reponse: "humain",
@@ -26,6 +33,7 @@ const contenus = [
     },
 
     {
+        id: "Q04",
         type: "video",
         fichier: "videos/video2.mp4",
         reponse: "ia",
@@ -33,17 +41,19 @@ const contenus = [
     },
 
     {
+        id: "Q05",
         type: "image",
         fichier: "images/image3.jpg",
         reponse: "ia",
-        explication: "Cet enregistrement est d'origine humaine."
+        explication: "Cette image a été générée par une IA."
     },
 
     {
+        id: "Q06",
         type: "image",
         fichier: "images/image4.jpg",
         reponse: "ia",
-        explication: "Ce son a été généré par une IA."
+        explication: "Cette image a été générée par une IA."
     }
 
 ];
@@ -68,6 +78,23 @@ const listeResultats = document.getElementById("liste-resultats");
 
 const boutonRejouer = document.getElementById("bouton-rejouer");
 
+// Éléments de la page d'accueil
+
+const accueil = document.getElementById("accueil");
+
+const formulaireAccueil = document.getElementById("formulaire-accueil");
+
+const champPseudo = document.getElementById("pseudo");
+
+const affichagePseudo = document.getElementById("pseudo-resultat");
+
+
+// Informations sur la partie
+
+let pseudoJoueur = "";
+
+let identifiantPartie = "";
+
 
 // ==========================================
 // 3. VARIABLES DU JEU
@@ -80,24 +107,6 @@ let reponses = [];
 let verrouille = false;
 
 
-// ==========================================
-// 4. MÉLANGER LES CARTES
-// ==========================================
-
-function melanger(tableau) {
-
-    const copie = [...tableau];
-
-    for (let i = copie.length - 1; i > 0; i--) {
-
-        const j = Math.floor(Math.random() * (i + 1));
-
-        [copie[i], copie[j]] = [copie[j], copie[i]];
-
-    }
-
-    return copie;
-}
 
 
 // ==========================================
@@ -449,6 +458,65 @@ function afficherResultats() {
         " bonnes réponses (" + pourcentage + " %)";
 
 
+    // ==========================================
+    // PRÉPARER LES DONNÉES POUR GOOGLE SHEETS
+    // ==========================================
+
+    // Afficher le pseudo dans les résultats
+
+    affichagePseudo.textContent = "Joueur : " + pseudoJoueur;
+
+
+    // Préparer les informations de la partie
+
+    const donneesPartie = {
+
+        idPartie: identifiantPartie,
+
+        pseudo: pseudoJoueur,
+
+        date: new Date().toISOString(),
+
+        score: bonnesReponses,
+
+        totalQuestions: reponses.length,
+
+        pourcentage: pourcentage,
+
+        // Réponses à chaque question
+
+        reponses: reponses.map(function (reponse, numero) {
+
+            return {
+
+                question: reponse.contenu.id,
+
+                numero: numero + 1,
+
+                fichier: reponse.contenu.fichier,
+
+                choixJoueur: reponse.choix,
+
+                bonneReponse: reponse.contenu.reponse,
+
+                correct: reponse.choix === reponse.contenu.reponse
+
+            };
+
+        })
+
+    };
+
+
+    // Pour vérifier les données dans la console
+
+    console.log("Résultats de la partie :", donneesPartie);
+
+
+    // PLUS TARD :
+    // C'est ici que nous ajouterons
+    // l'envoi des résultats vers Google Sheets.
+
     // Vider les anciens résultats
 
     listeResultats.innerHTML = "";
@@ -536,9 +604,9 @@ function afficherResultats() {
 
 function nouvellePartie() {
 
-    // Mélanger les contenus
+    // Utiliser les contenus dans un ordre fixe
 
-    cartes = melanger(contenus);
+    cartes = [...contenus];
 
     // Réinitialiser les variables
 
@@ -568,16 +636,95 @@ function nouvellePartie() {
 
 }
 
-
 // ==========================================
-// 12. BOUTON REJOUER
-// ==========================================
-
-boutonRejouer.addEventListener("click", nouvellePartie);
-
-
-// ==========================================
-// 13. LANCER LE JEU
+// 12. PAGE D'ACCUEIL
 // ==========================================
 
-nouvellePartie();
+// Lorsque le joueur entre son pseudo
+// et clique sur COMMENCER
+
+formulaireAccueil.addEventListener("submit", function (event) {
+
+    // Empêcher le rechargement de la page
+
+    event.preventDefault();
+
+
+    // Récupérer le pseudo
+
+    pseudoJoueur = champPseudo.value.trim();
+
+
+    // Vérifier que le pseudo n'est pas vide
+
+    if (pseudoJoueur === "") {
+
+        alert("Veuillez entrer un pseudo pour commencer.");
+
+        return;
+
+    }
+
+
+    // Créer un identifiant unique pour cette partie
+
+    identifiantPartie = crypto.randomUUID();
+
+
+    // Masquer la page d'accueil
+
+    accueil.classList.add("cache");
+
+
+    // Lancer le jeu
+
+    nouvellePartie();
+
+});
+
+
+// ==========================================
+// 13. BOUTON REJOUER
+// ==========================================
+
+boutonRejouer.addEventListener("click", function () {
+
+    // Masquer les résultats
+
+    ecranResultats.classList.add("cache");
+
+
+    // Masquer le jeu
+
+    jeu.classList.add("cache");
+
+
+    // Réafficher l'accueil
+
+    accueil.classList.remove("cache");
+
+
+    // Effacer l'ancien pseudo
+
+    champPseudo.value = "";
+
+
+    // Placer le curseur dans le champ du pseudo
+
+    champPseudo.focus();
+
+});
+
+
+// ==========================================
+// 14. AFFICHAGE INITIAL
+// ==========================================
+
+// Au chargement du site,
+// afficher uniquement la page d'accueil
+
+accueil.classList.remove("cache");
+
+jeu.classList.add("cache");
+
+ecranResultats.classList.add("cache");

@@ -12,9 +12,50 @@
 </head>
 
 <body>
+    <!-- ÉCRAN D'ACCUEIL -->
+<main id="accueil">
+
+        <h1>Humain ou IA ?</h1>
+
+        <div class="carte-accueil">
+
+            <h2>Bienvenue !</h2>
+
+            <p>
+                Saurez-vous reconnaître les contenus créés
+                par une intelligence artificielle ?
+            </p>
+
+            <p>
+                Regardez chaque image ou vidéo, écoutez chaque son,
+                puis choisissez HUMAIN ou IA.
+            </p>
+
+            <form id="formulaire-accueil">
+
+                <label for="pseudo">Choisissez votre pseudo :</label>
+
+                <input
+                    type="text"
+                    id="pseudo"
+                    placeholder="Votre pseudo"
+                    maxlength="30"
+                    autocomplete="nickname"
+                    required
+                >
+
+                <button type="submit" id="bouton-commencer">
+                    COMMENCER →
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
 
     <!-- ÉCRAN DU JEU -->
-    <main id="jeu">
+    <main id="jeu" class="cache">
 
         <h1>Humain ou IA ?</h1>
 
@@ -50,6 +91,9 @@
     <main id="resultats" class="cache">
 
         <h1>Résultats</h1>
+
+        <!-- Pseudo du joueur -->
+        <p id="pseudo-resultat"></p>
 
         <!-- Score final -->
         <h2 id="score"></h2>
