@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Humain ou IA ?</title>
+
+    <!-- Connexion au fichier CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ÉCRAN DU JEU -->
+    <main id="jeu">
+
+        <h1>Humain ou IA ?</h1>
+
+        <!-- Progression : exemple 3 / 20 -->
+        <p id="progression"></p>
+
+        <!-- Carte principale -->
+        <div id="carte" class="carte">
+
+            <!-- Contenu de la carte -->
+            <div id="zone-media" class="zone-media">
+            </div>
+
+            <!-- Boutons de réponse -->
+            <div class="boutons">
+
+                <button id="bouton-humain" class="bouton-humain">
+                    ← HUMAIN
+                </button>
+
+                <button id="bouton-ia" class="bouton-ia">
+                    IA →
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ÉCRAN DES RÉSULTATS -->
+    <main id="resultats" class="cache">
+
+        <h1>Résultats</h1>
+
+        <!-- Score final -->
+        <h2 id="score"></h2>
+
+        <!-- Liste des réponses -->
+        <div id="liste-resultats"></div>
+
+        <!-- Recommencer -->
+        <button id="bouton-rejouer">
+            Rejouer
+        </button>
+
+    </main>
+
+
+    <!-- Connexion au fichier JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
