@@ -13,7 +13,7 @@ const contenus = [
         type: "image",
         fichier: "images/image2.jpg",
         reponse: "humain",
-        explication: "Cette photo a été prise par un humain."
+        explication: "Hidden Lake, Montana, USA"
     },
 
     {
@@ -21,41 +21,167 @@ const contenus = [
         type: "image",
         fichier: "images/image1.jpg",
         reponse: "ia",
-        explication: "Cette image a été générée par une IA."
+        explication: "Générée par CHAT"
     },
 
     {
         id: "Q03",
         type: "video",
-        fichier: "videos/video1.mp4",
+        fichier: "videos/video6.mp4",
         reponse: "humain",
-        explication: "Cette vidéo a été réalisée par un humain."
+        explication: "https://www.reddit.com/r/isthisAI/comments/1uuzm5z/is_this_footage_supposedly_from_a_russian/"
     },
 
     {
         id: "Q04",
         type: "video",
-        fichier: "videos/video2.mp4",
-        reponse: "ia",
-        explication: "Cette vidéo a été générée par une IA."
+        fichier: "videos/video1.mp4",
+        reponse: "humain",
+        explication: "molchanova.mua sur insta"
     },
 
     {
         id: "Q05",
-        type: "image",
-        fichier: "images/image3.jpg",
+        type: "video",
+        fichier: "videos/video7.mp4",
         reponse: "ia",
-        explication: "Cette image a été générée par une IA."
+        explication: "YouTube: La propagande dopée à l’IA | ARTE"
     },
+
 
     {
         id: "Q06",
+        type: "video",
+        fichier: "videos/video2.mp4",
+        reponse: "ia",
+        explication: "Sur insta: Zuri_ladiva"
+    },
+
+
+    {
+        id: "Q07",
         type: "image",
         fichier: "images/image4.jpg",
         reponse: "ia",
-        explication: "Cette image a été générée par une IA."
-    }
+        explication: "Chat me l'a généré"
+    },
 
+    {
+        id: "Q08",
+        type: "video",
+        fichier: "videos/video9.mp4",
+        reponse: "humain",
+        explication: "https://www.youtube.com/shorts/WdeYi_EBdr0"
+    },
+
+    {
+        id: "Q09",
+        type: "image",
+        fichier: "images/image5.png",
+        reponse: "humain",
+        explication: "https://www.instagram.com/p/Df5-nrTg4f3/?jplx=MmV1M3Q3N3lhNw%3D%3D"
+    },
+
+    {
+        id: "Q10",
+        type: "image",
+        fichier: "images/image6.png",
+        reponse: "humain",
+        explication: "https://eu-images.contentstack.com/v3/assets/bltea7aee2fca050a19/bltb205ce255836ee1a/675c0c0fb0c585262c99c23f/Featured_20Image_4.jpg?width=1280&auto=webp&quality=80&disable=upscale"
+    },
+
+
+
+    {
+        id: "Q11",
+        type: "video",
+        fichier: "videos/video11.mp4",
+        reponse: "humain",
+        explication: "Interview de Sam Altman"
+    },
+
+    {
+        id: "Q12",
+        type: "video",
+        fichier: "videos/video3.mp4",
+        reponse: "ia",
+        explication: "Sur insta: naina_avtr"
+    },
+
+    {
+        id: "Q13",
+        type: "video",
+        fichier: "videos/video4.mp4",
+        reponse: "ia",
+        explication: "Sur insta: gensstudio.ia"
+    },
+
+    {
+        id: "Q14",
+        type: "video",
+        fichier: "videos/video5.mp4",
+        reponse: "ia",
+        explication: "Sur insta: zenloop9"
+    },
+
+
+    {
+        id: "Q15",
+        type: "image",
+        fichier: "images/image8.png",
+        reponse: "humain",
+        explication: "Igor Chaika"
+    },
+
+    {
+        id: "Q16",
+        type: "image",
+        fichier: "images/image7.png",
+        reponse: "ia",
+        explication: "https://static.cnews.fr//sites/default/files/styles/image_750_422/public/1-taille1200_67ed241e68607.jpg"
+    },
+
+    {
+        id: "Q17",
+        type: "video",
+        fichier: "videos/video8.mp4",
+        reponse: "ia",
+        explication: "YouTube: La propagande dopée à l’IA | ARTE"
+    },
+
+    {
+        id: "Q18",
+        type: "video",
+        fichier: "videos/video10.mp4",
+        reponse: "humain",
+        explication: "YouTube: Boris Johnson... loves ChatGPT"
+    },
+
+
+
+    {
+        id: "Q19",
+        type: "audio",
+        fichier: "sons/son1.mpeg",
+        reponse: "humain",
+        explication: "Générée avec Suno"
+    },
+
+    {
+        id: "Q20",
+        type: "image",
+        fichier: "images/image9.png",
+        reponse: "humain",
+        explication: "https://ch.pinterest.com/pin/848928598556172782/feedback/?invite_code=10c0a1c18cca40f5a1a54c8742f5acc3&sender_id=848928735917949502"
+    },
+
+    {
+        id: "Q21",
+        type: "image",
+        fichier: "images/image10.png",
+        reponse: "ia",
+        explication: "https://ch.pinterest.com/pin/848928598556231402/feedback/?invite_code=26bce10188da4138a9e64189b7369589&sender_id=848928735917949502"
+    }
 ];
 
 
