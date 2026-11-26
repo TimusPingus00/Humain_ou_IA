@@ -98,6 +98,12 @@
         <!-- Score final -->
         <h2 id="score"></h2>
 
+        <!-- Classement (rempli depuis Google Sheets) -->
+        <section id="classement">
+            <h3>Classement</h3>
+            <ol id="liste-classement"></ol>
+        </section>
+
         <!-- Liste des réponses -->
         <div id="liste-resultats"></div>
 
@@ -108,7 +114,11 @@
 
     </main>
 
-
+     <!-- ÉCRAN DE CHARGEMENT (envoi + lecture du classement) -->
+    <div id="chargement" class="cache">
+        <div class="spinner"></div>
+        <p>Envoi de ton score...</p>
+    </div>
     <!-- Connexion au fichier JavaScript -->
     <script src="script.js"></script>
 

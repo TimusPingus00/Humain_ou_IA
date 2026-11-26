@@ -401,3 +401,106 @@ h1 {
     font-size: 18px;
     margin-bottom: 10px;
 }
+
+/* ==========================================
+   CLASSEMENT
+========================================== */
+
+#classement {
+    background-color: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+#classement h3 {
+    margin: 0 0 15px 0;
+    text-align: center;
+}
+
+#liste-classement {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#liste-classement li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+#liste-classement li:nth-child(odd) {
+    background-color: #f8f8f8;
+}
+
+/* Le joueur actuel */
+#liste-classement li.moi {
+    background-color: #202020;
+    color: white;
+    font-weight: bold;
+}
+
+#liste-classement .points {
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   ÉCRAN DE CHARGEMENT
+========================================== */
+
+#chargement {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    background-color: rgba(240, 242, 245, 0.95);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+
+    border: 5px solid #ddd;
+    border-top-color: #202020;
+    border-radius: 50%;
+
+    animation: tourner 0.8s linear infinite;
+}
+
+@keyframes tourner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==========================================
+   PAGE DE CLASSEMENT (scoreboard.html)
+========================================== */
+
+#tableau {
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+}
+
+#tableau #liste-classement li {
+    font-size: 22px;
+    padding: 14px 16px;
+}
+
+#maj {
+    color: #666;
+}

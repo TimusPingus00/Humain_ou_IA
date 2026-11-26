@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Classement - Humain ou IA ?</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main id="tableau">
+
+        <h1>Classement général</h1>
+
+        <!-- Heure de la dernière mise à jour -->
+        <p id="maj"></p>
+
+        <section id="classement">
+            <ol id="liste-classement"></ol>
+        </section>
+
+    </main>
+
+    <script>
+
+        // À REMPLACER par la même URL /exec que dans script.js
+        const URL_SHEET = "https://script.google.com/macros/s/AKfycby_ojJpGOlz2VM7w2OnHJOoUXPADPJ3mJ_59D3JT4xoUFHNf01s-yGrUKyaZnVVKCY4fg/exec";
+
+        // Recharge la liste toutes les 5 secondes
+        const INTERVALLE = 5000;
+
+
+        function afficher(lignes) {
+
+            const liste = document.getElementById("liste-classement");
+
+            liste.innerHTML = "";
+
+            lignes.forEach(function (ligne, rang) {
+
+                const item = document.createElement("li");
+
+                const nom = document.createElement("span");
+                nom.textContent = (rang + 1) + ". " + ligne.pseudo;
+
+                const points = document.createElement("span");
+                points.className = "points";
+                points.textContent =
+                    ligne.score + " / " + ligne.total +
+                    " (" + ligne.pourcentage + " %)";
+
+                item.appendChild(nom);
+                item.appendChild(points);
+
+                liste.appendChild(item);
+
+            });
+
+            document.getElementById("maj").textContent =
+                "Mis à jour à " + new Date().toLocaleTimeString("fr-FR");
+
+        }
+
+
+        function actualiser() {
+
+            // vue=meilleurs : un seul résultat par joueur (son meilleur)
+            fetch(URL_SHEET + "?vue=meilleurs&t=" + Date.now())
+                .then(function (reponse) { return reponse.json(); })
+                .then(afficher)
+                .catch(function (erreur) {
+                    console.error("Classement indisponible :", erreur);
+                });
+
+        }
+
+
+        actualiser();
+
+        setInterval(actualiser, INTERVALLE);
+
+    </script>
+
+</body>
+
+</html>

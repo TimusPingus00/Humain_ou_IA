@@ -170,7 +170,7 @@ const contenus = [
     {
         id: "Q20",
         type: "image",
-        fichier: "images/image9.png",
+        fichier: "images/image9.jpg",
         reponse: "humain",
         explication: "https://ch.pinterest.com/pin/848928598556172782/feedback/?invite_code=10c0a1c18cca40f5a1a54c8742f5acc3&sender_id=848928735917949502"
     },
@@ -178,7 +178,7 @@ const contenus = [
     {
         id: "Q21",
         type: "image",
-        fichier: "images/image10.png",
+        fichier: "images/image10.jpg",
         reponse: "ia",
         explication: "https://ch.pinterest.com/pin/848928598556231402/feedback/?invite_code=26bce10188da4138a9e64189b7369589&sender_id=848928735917949502"
     }
@@ -233,7 +233,105 @@ let reponses = [];
 let verrouille = false;
 
 
+// ==========================================
+// 4. CONNEXION À GOOGLE SHEETS (CLASSEMENT)
+// ==========================================
 
+// URL de déploiement Apps Script (elle finit par /exec)
+const URL_SHEET = "https://script.google.com/macros/s/AKfycby_ojJpGOlz2VM7w2OnHJOoUXPADPJ3mJ_59D3JT4xoUFHNf01s-yGrUKyaZnVVKCY4fg/exec";
+
+// Temps maximum d'attente (en millisecondes) pour l'envoi + la lecture
+const DELAI_MAX = 5000;
+
+
+// Fait échouer une promesse si elle dépasse le délai donné
+
+function avecDelai(promesse, ms) {
+
+    return Promise.race([
+
+        promesse,
+
+        new Promise(function (_, rejeter) {
+
+            setTimeout(function () {
+                rejeter(new Error("Délai dépassé"));
+            }, ms);
+
+        })
+
+    ]);
+
+}
+
+
+// Envoie les résultats d'une partie au Google Sheet
+
+function envoyerResultats(donnees) {
+
+    return fetch(URL_SHEET, {
+
+        method: "POST",
+
+        // text/plain évite un blocage CORS avec Apps Script
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+
+        body: JSON.stringify(donnees)
+
+    });
+
+}
+
+
+// Lit le classement (top 20 des parties) depuis le Google Sheet
+
+function chargerClassement() {
+
+    return fetch(URL_SHEET + "?t=" + Date.now()).then(function (reponse) {
+
+        return reponse.json();
+
+    });
+
+}
+
+
+// Affiche le classement dans l'écran des résultats
+
+function afficherClassement(lignes) {
+
+    const liste = document.getElementById("liste-classement");
+
+    liste.innerHTML = "";
+
+    lignes.forEach(function (ligne, rang) {
+
+        const item = document.createElement("li");
+
+        // Met en évidence la partie du joueur actuel (par identifiant unique)
+
+        if (ligne.idPartie === identifiantPartie) {
+            item.classList.add("moi");
+        }
+
+        const nom = document.createElement("span");
+        nom.className = "nom";
+        nom.textContent = (rang + 1) + ". " + ligne.pseudo;
+
+        const points = document.createElement("span");
+        points.className = "points";
+        points.textContent =
+            ligne.score + " / " + ligne.total +
+            " (" + ligne.pourcentage + " %)";
+
+        item.appendChild(nom);
+        item.appendChild(points);
+
+        liste.appendChild(item);
+
+    });
+
+}
 
 // ==========================================
 // 5. CRÉER UNE IMAGE, VIDÉO OU UN SON
@@ -639,9 +737,32 @@ function afficherResultats() {
     console.log("Résultats de la partie :", donneesPartie);
 
 
-    // PLUS TARD :
-    // C'est ici que nous ajouterons
-    // l'envoi des résultats vers Google Sheets.
+// Envoyer la partie au Google Sheet puis charger le classement.
+    // Un écran de chargement est affiché pendant au maximum 5 secondes.
+
+    const chargement = document.getElementById("chargement");
+
+    document.getElementById("classement").classList.remove("cache");
+    chargement.classList.remove("cache");
+
+    avecDelai(
+        envoyerResultats(donneesPartie).then(chargerClassement),
+        DELAI_MAX
+    )
+        .then(afficherClassement)
+        .catch(function (erreur) {
+
+            console.error("Classement indisponible :", erreur);
+
+            document.getElementById("classement").classList.add("cache");
+
+        })
+        .finally(function () {
+
+            chargement.classList.add("cache");
+
+        });
+
 
     // Vider les anciens résultats
 
