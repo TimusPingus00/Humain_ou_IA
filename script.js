@@ -163,7 +163,7 @@ const contenus = [
         id: "Q19",
         type: "audio",
         fichier: "sons/son1.mpeg",
-        reponse: "humain",
+        reponse: "ia",
         explication: "Générée avec Suno"
     },
 
